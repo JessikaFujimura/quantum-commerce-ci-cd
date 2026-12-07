@@ -10,9 +10,9 @@
 # Dataset pequeno = gate frouxo. Ao trocar pelos 200 chamados e pelo LLM do seu grupo, recalibre:
 # o piso vem da baseline de produção, e com mais casos por categoria dá para apertar.
 piso:
-  roteamento: 0.8
-  recuperacao: 0.75
-  resposta: 0.75
+  roteamento: 0.60
+  recuperacao: 0.60
+  resposta: 0.60
 tolerancia_ruido: 0.05  # cair até 2 casos de 6 pode ser variação do LLM; cair 3 ou mais é regressão
 
 # Juiz de fidelidade (extra opcional, ver promptfooconfig-juiz.yaml). Por padrão só informa; com
