@@ -12,6 +12,7 @@ name: "Aula 6 · Agent gate"
 
 on:
   pull_request:
+    branches: [main]
     paths: ["agente/**", ".github/workflows/agent-gate.yml"]
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
@@ -91,10 +92,10 @@ jobs:
 
       - name: Agent gate
         env:
-          OVERRIDE_AGENT_GATE: >-
-            ${{ contains(github.event.pull_request.labels.*.name, 'override-agent-gate')
-                && format('rótulo override-agent-gate no PR #{0}, aplicado com {1} como autor da execução',
-                          github.event.pull_request.number, github.actor) || '' }}
+          # OVERRIDE_AGENT_GATE: >-
+          #   ${{ contains(github.event.pull_request.labels.*.name, 'override-agent-gate')
+          #       && format('rótulo override-agent-gate no PR #{0}, aplicado com {1} como autor da execução',
+          #                 github.event.pull_request.number, github.actor) || '' }}
         run: python agente/agent_gate.py resultado-eval.json
 
       # Extra opcional: o gate acima só confere se o fato foi citado; o juiz pega a resposta que
