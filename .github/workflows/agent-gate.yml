@@ -91,7 +91,7 @@ jobs:
             -o resultado-eval.json --no-progress-bar --no-table || true
 
       - name: Agent gate
-        env:
+        # env:
           # OVERRIDE_AGENT_GATE: >-
           #   ${{ contains(github.event.pull_request.labels.*.name, 'override-agent-gate')
           #       && format('rótulo override-agent-gate no PR #{0}, aplicado com {1} como autor da execução',
