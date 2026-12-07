@@ -11,6 +11,15 @@
 name: "Aula 6 · Agent gate"
 
 on:
+  push:
+    branches:
+      - 'feature/**'
+    paths:
+      - 'agente/**'
+      - '.github/workflows/**'
+      - 'gitops/**'
+      - 'requirements.txt'
+      - 'pyproject.toml'
   pull_request:
     branches: [main]
     paths: ["agente/**", ".github/workflows/agent-gate.yml"]
@@ -91,11 +100,6 @@ jobs:
             -o resultado-eval.json --no-progress-bar --no-table || true
 
       - name: Agent gate
-        env:
-          OVERRIDE_AGENT_GATE: false
-          #   ${{ contains(github.event.pull_request.labels.*.name, 'override-agent-gate')
-          #       && format('rótulo override-agent-gate no PR #{0}, aplicado com {1} como autor da execução',
-          #                 github.event.pull_request.number, github.actor) || '' }}
         run: python agente/agent_gate.py resultado-eval.json
 
       # Extra opcional: o gate acima só confere se o fato foi citado; o juiz pega a resposta que

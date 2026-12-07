@@ -98,7 +98,7 @@ def main() -> None:
     if args.salvar_baseline:
         caminho_baseline.write_text(json.dumps(taxas, indent=2, ensure_ascii=False) + "\n")
         print(f"Baseline salva em {caminho_baseline}")
-    if motivos and not override:
+    if motivos:
         sys.exit(1)
 
 
