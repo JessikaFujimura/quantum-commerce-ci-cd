@@ -87,9 +87,9 @@ def main() -> None:
     baseline = json.loads(caminho_baseline.read_text()) if caminho_baseline.exists() else {}
     taxas = taxas_por_categoria(json.loads(Path(args.resultado).read_text()))
     motivos = avaliar(taxas, baseline, limites)
-    # override = os.environ.get("OVERRIDE_AGENT_GATE", "").strip()
+    override = os.environ.get("OVERRIDE_AGENT_GATE", "").strip()
 
-    texto = resumo(taxas, baseline, motivos)
+    texto = resumo(taxas, baseline, motivos, override)
     print(texto)
     if destino := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(destino, "a", encoding="utf-8") as f:
@@ -98,8 +98,8 @@ def main() -> None:
     if args.salvar_baseline:
         caminho_baseline.write_text(json.dumps(taxas, indent=2, ensure_ascii=False) + "\n")
         print(f"Baseline salva em {caminho_baseline}")
-    # if motivos and not :
-    #     sys.exit(1)
+    if motivos and not override:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
