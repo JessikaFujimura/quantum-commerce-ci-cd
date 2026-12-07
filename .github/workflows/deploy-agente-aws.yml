@@ -10,9 +10,9 @@
 name: "Aula 6 · Deploy do agente (AWS Lambda)"
 
 on:
-  push:
-    branches: [main]
-    paths: ["agente/**"]
+  # push:
+  #   branches: [main]
+  #   paths: ["agente/**"]
   workflow_dispatch:
 
 concurrency: agente-producao-aws
