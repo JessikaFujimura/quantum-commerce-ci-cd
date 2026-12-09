@@ -9,8 +9,7 @@ de cada camada (roteamento, recuperação, resposta). Reprova se:
 2. alguma categoria piora em relação à baseline além da tolerância de ruído —
    MESMO QUE A MÉDIA GERAL MELHORE (o caso fraude_vendedor do enunciado).
 
-Override: com OVERRIDE_AGENT_GATE=<justificativa> o gate não bloqueia, mas
-registra a exceção e quem a pediu no resumo da execução.
+
 """
 
 import argparse
@@ -55,7 +54,7 @@ def media(taxas: dict, camada: str) -> float:
     return sum(t[camada] for t in taxas.values()) / len(taxas)
 
 
-def resumo(taxas: dict, baseline: dict, motivos: list[str], override: str) -> str:
+def resumo(taxas: dict, baseline: dict, motivos: list[str]) -> str:
     linhas = ["## Agent gate", "", "| Categoria | Roteamento | Recuperação | Resposta |", "|---|---|---|---|"]
     for categoria, t in taxas.items():
         celulas = []
@@ -68,8 +67,6 @@ def resumo(taxas: dict, baseline: dict, motivos: list[str], override: str) -> st
     linhas.append("")
     if not motivos:
         linhas.append("**✅ Aprovado**")
-    elif override:
-        linhas.append(f"**⚠️ Reprovado, mas liberado por OVERRIDE:** {override}")
     else:
         linhas.append("**❌ Reprovado**")
     linhas += [f"- {m}" for m in motivos]
@@ -87,9 +84,8 @@ def main() -> None:
     baseline = json.loads(caminho_baseline.read_text()) if caminho_baseline.exists() else {}
     taxas = taxas_por_categoria(json.loads(Path(args.resultado).read_text()))
     motivos = avaliar(taxas, baseline, limites)
-    override = os.environ.get("OVERRIDE_AGENT_GATE", "").strip()
 
-    texto = resumo(taxas, baseline, motivos, override)
+    texto = resumo(taxas, baseline, motivos)
     print(texto)
     if destino := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(destino, "a", encoding="utf-8") as f:

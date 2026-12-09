@@ -22,7 +22,6 @@ on:
       - 'pyproject.toml'
   pull_request:
     branches: [main]
-    paths: ["agente/**", ".github/workflows/agent-gate.yml"]
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
     inputs:
