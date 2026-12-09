@@ -6,9 +6,9 @@
 name: "Aula 2 · Deploy do classificador (AWS Lambda)"
 
 on:
-  push:
-    branches: [main]
-    paths: ["classificador/**"]
+  # push:
+  #   branches: [main]
+  #   paths: ["classificador/**"]
   workflow_dispatch:
 
 concurrency: classificador-producao
