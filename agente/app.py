@@ -6,6 +6,8 @@ POST /chamado {"texto": "..."}
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 import atendimento
 import llm
@@ -26,3 +28,9 @@ def saude() -> dict:
 @app.post("/chamado")
 def chamado(dados: Chamado) -> dict:
     return atendimento.atender(dados.texto)
+
+
+@app.get("/front",include_in_schema=False)
+def front():
+    caminho = Path(__file__).parent / "front" / "index.html"
+    return FileResponse(caminho)
