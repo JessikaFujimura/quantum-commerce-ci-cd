@@ -16,6 +16,7 @@ def test_chamado(monkeypatch):
     assert resposta.status_code == 200
     assert resposta.json()["categoria"] == "entrega"
 
+
 def test_front():
     resposta = TestClient(app.app).get("/front")
 

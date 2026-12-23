@@ -4,10 +4,11 @@ uvicorn app:app --reload            (de dentro de agente/)
 POST /chamado {"texto": "..."}
 """
 
-from fastapi import FastAPI
-from pydantic import BaseModel
 from pathlib import Path
+
+from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from pydantic import BaseModel
 
 import atendimento
 import llm
@@ -30,7 +31,7 @@ def chamado(dados: Chamado) -> dict:
     return atendimento.atender(dados.texto)
 
 
-@app.get("/front",include_in_schema=False)
+@app.get("/front", include_in_schema=False)
 def front():
     caminho = Path(__file__).parent / "front" / "index.html"
     return FileResponse(caminho)
