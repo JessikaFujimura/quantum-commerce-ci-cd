@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Quantum Commerce - Atendimento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 100%;
+            margin: 0;
+            height: 100vh;
+        }
+        section {
+            padding: 20px;
+            margin: 20px 160px;
+            border: 3px solid #0d5997;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: #479cf87c;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #007BFF;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            width: 80%;
+            overflow-x: auto;
+            overflow-y: auto;
+            margin: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <section>
+    <h1>Quantum Commerce</h1>
+    <h2>Central de Atendimento Inteligente</h2>
+
+    <form id="form-chamado">
+        <label for="texto">Descreva seu problema:</label>
+        <p>
+            <textarea id="texto" rows="6"
+                      cols="50" required></textarea>
+        </p>
+        <button type="submit">Enviar chamado</button>
+    </form>
+
+    <h2>Resultado</h2>
+    <pre id="resultado"></pre>
+
+    <script>
+        const form = document.getElementById("form-chamado");
+        const resultado = document.getElementById("resultado");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const texto = document
+                .getElementById("texto").value.trim();
+
+            if (!texto) return;
+
+            resultado.textContent = "Processando chamado...";
+
+            try {
+                const response = await fetch("/chamado", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ texto })
+                });
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                const dados = await response.json();
+
+                resultado.textContent =
+                    "Categoria: " + dados.categoria +
+                    "\nDocumento: " + dados.documento +
+                    "\nResposta: " + dados.resposta +
+                    "\nModelo: " + dados.modelo +
+                    "\nPrompt: " + dados.prompt_versao;
+
+            } catch (error) {
+                resultado.textContent =
+                    "Não foi possível processar o chamado.";
+            }
+        });
+    </script>
+    </section>
+</body>
+</html>

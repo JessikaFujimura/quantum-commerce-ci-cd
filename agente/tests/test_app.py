@@ -15,3 +15,11 @@ def test_chamado(monkeypatch):
     resposta = TestClient(app.app).post("/chamado", json={"texto": "meu pedido está atrasado"})
     assert resposta.status_code == 200
     assert resposta.json()["categoria"] == "entrega"
+
+
+def test_front():
+    resposta = TestClient(app.app).get("/front")
+
+    assert resposta.status_code == 200
+    assert "Quantum Commerce" in resposta.text
+    assert "Enviar chamado" in resposta.text
